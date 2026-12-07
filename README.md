@@ -16,22 +16,23 @@ npx ng serve
 # → http://localhost:4200
 ```
 
-## Deploy to GitHub Pages
+## Deploy (Darkube)
 
-Source code lives on the `develop` branch.  
-GitHub Pages serves from the `master` branch (build output only).
+The site runs on Hamravesh Darkube as a static container, next to the API
+(`server/`, app `portfolio-api`). Nothing is served from GitHub Pages.
+
+- `Dockerfile` (repo root) builds the Angular app and serves `dist/` with nginx on port 8080.
+- `nginx.conf` sends unknown routes to `index.html` (SPA), returns 404 for missing files,
+  and keeps `index.html` / `ngsw-worker.js` / `ngsw.json` uncached so new builds reach the service worker.
+- Darkube rebuilds on every push to `develop`.
+
+Test the image locally:
 
 ```bash
-./deploy.sh
+docker build -t portfolio-web . && docker run --rm -p 8080:8080 portfolio-web
 ```
-
-The script:
-1. Builds with `--base-href /`
-2. Copies `index.html` → `404.html` (SPA routing fix for GitHub Pages)
-3. Adds `CNAME` and `.nojekyll` to the output
-4. Pushes the `dist/` contents to `master` via a git worktree
 
 ## Tech Stack
 - Angular 21 (standalone, lazy routes)
 - SCSS
-- GitHub Pages (custom domain: imanamini.ir)
+- Darkube (nginx container), custom domain imanamini.ir
