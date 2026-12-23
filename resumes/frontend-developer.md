@@ -16,7 +16,7 @@ projects_title: International Projects
 
 ## Pitch
 
-Front-end developer with 5+ years of **TypeScript, React and Angular** in consumer fintech. At Digipay I owned the entire **Credit & BNPL front-end** for 4+ years and since July 2026 I am the **front-end owner of its payment (checkout) product** — flows used by **10M+ people** — working with product managers, designers and backend teams across many microservices. I have worked remotely as the front-end developer for **international teams in Canada and the UK**, I bring a testing mindset (7,400+ automated tests in suites I built), and I founded XPCard, a marketplace I built alone with **contract-first OpenAPI** APIs. Over the last year **AI has become central to how I build**: I wrote **20 Claude Code agents, skills and slash commands** myself across Digipay and XPCard, so AI does the heavy lifting while I keep architecture and review in my hands.
+Front-end developer with 7+ years of front-end work, the last 5+ in **TypeScript, React and Angular** in consumer fintech. At Digipay I owned the entire **Credit & BNPL front-end** for 4+ years and since July 2026 I am the **front-end owner of its payment (checkout) product** — flows used by **10M+ people** — working with product managers, designers and backend teams across many microservices. I have worked remotely as the front-end developer for **international teams in Canada and the UK**, I bring a testing mindset (7,400+ automated tests in suites I built), and I founded XPCard, a marketplace I built alone with **contract-first OpenAPI** APIs. Over the last year **AI has become central to how I build**: I wrote **20 Claude Code agents, skills and slash commands** myself across Digipay and XPCard, so AI does the heavy lifting while I keep architecture and review in my hands.
 
 ## Stats
 
@@ -88,14 +88,16 @@ tags: Nuxt, SSR, SEO
 
 ## Projects
 
-### Origins | Ethical payments & rewards wallet | Front-End Developer | Sep 2026 – Present
+### Origins | Quoting & payments app for UK tradespeople | Front-End & Mobile Developer · part-time | Sep 2026 – Present
 international: United Kingdom · Remote
-about: UK fintech building a rewards wallet and BNPL access for credit-invisible consumers.
-stack: React Native, React, TypeScript
+about: UK fintech start-up (MeetOrigins); builders dictate a job, get an itemised quote and send it to their customer.
+stack: React Native, Expo, TypeScript, Next.js, Stripe Connect, Firebase, Jest, Playwright
 featured: true
 
 #### bullets
-- Built the marketing landing pages; now building the **React Native mobile app** for the wallet, working remotely with the UK team.
+- Build the **React Native / Expo app** remotely with the UK team: voice-to-quote, editing, sending and status tracking, shipped from one codebase to Android, iOS and an installable web app.
+- Built device-bound sign-in, Stripe Connect onboarding and push notifications, covered by **~600 Jest tests** and **86 Playwright E2E tests**, with tag-based releases to staging and production.
+- Built the **Next.js marketing site**, its waitlist and the pages where a customer accepts, rejects or asks for changes to a quote.
 
 ### Pita | Restaurant kiosk & kitchen display | Architect & Lead Frontend | 2024 – 2025
 international: Canada · Remote
@@ -145,6 +147,3 @@ React Native, GitHub Actions, Google Tag Manager, Sentry, Figma, Agile / Scrum
 - Claude Code in Action | Anthropic | 2026
 - The Complete Guide to Becoming a Software Architect | Udemy | 2025
 - Angular — The Complete Guide | Udemy | 2024
-- Test Automation Foundations | LinkedIn
-- Agile Software Development: Clean Coding Practices | LinkedIn
-- Agile Software Development: Refactoring | LinkedIn

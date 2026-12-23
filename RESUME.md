@@ -1,10 +1,10 @@
 ---
 name: Iman Amini
 role: Senior Full-Stack Engineer (Front-End Focused)
-subtitle: Angular · TypeScript · React · Java / Spring Boot · 6+ years in fintech and e-commerce
+subtitle: Angular · TypeScript · React · Java / Spring Boot · 7+ years in front-end, 5 in fintech
 location: Tehran, Iran
 tagline: I build products people trust with their money — from fintech flows used by 10M+ people to full-stack platforms built from the database up.
-headline: **Front-end owner of Digipay's payment (checkout) product**, Digikala Group's fintech arm, after 4+ years owning its **Credit & BNPL front-end** — payment, wallet and credit flows for **10M+ users** · ships to its **Java / Spring Boot** microservices · **Founder of XPCard**, a full-stack marketplace built from scratch · **Remote front-end contracts for Canadian teams**
+headline: **Front-end owner of Digipay's payment (checkout) product**, Digikala Group's fintech arm, after 4+ years owning its **Credit & BNPL front-end** — payment, wallet and credit flows for **10M+ users** · ships to its **Java / Spring Boot** microservices · **Founder of XPCard**, a full-stack marketplace built from scratch · **Remote front-end contracts for Canadian and UK teams**
 availability: Open to full-time roles · Relocation or remote · Fluent English
 email: iman.fa88@gmail.com
 phone: +98-9034646366
@@ -18,11 +18,11 @@ github_label: github.com/imanamini
 
 ## Pitch
 
-Software engineer with a front-end core and real backend depth, who can carry a product end to end. At Digipay, Iran's largest digital-payments platform, I owned the entire Credit & BNPL front-end for more than four years, and since July 2026 I own the front-end of its payment (checkout) product, with flows used by 10M+ people. I also ship to its Java / Spring Boot microservices. I have also worked remotely, part-time, as the front-end developer for **Canadian teams**. In 2026 I founded XPCard and built the whole platform from scratch on my own, from the Spring Boot backend and databases to the Angular apps and production infrastructure. I used an AI-agent workflow I designed and kept architecture, review and releases in my own hands. I am looking for a full-time senior full-stack or front-end role in an international team.
+Software engineer with a front-end core and real backend depth, who can carry a product end to end. At Digipay, Iran's largest digital-payments platform, I owned the entire Credit & BNPL front-end for more than four years, and since July 2026 I own the front-end of its payment (checkout) product, with flows used by 10M+ people. I also ship to its Java / Spring Boot microservices. I have also worked remotely, part-time, as the front-end developer for **Canadian and UK teams**. In 2026 I founded XPCard and built the whole platform from scratch on my own, from the Spring Boot backend and databases to the Angular apps and production infrastructure. I used an AI-agent workflow I designed and kept architecture, review and releases in my own hands. I am looking for a full-time senior full-stack or front-end role in an international team.
 
 ## Summary
 
-Software engineer focused on front-end with production backend experience — 5+ years of Angular and TypeScript at scale in fintech, plus Java 21 / Spring Boot services, relational and document databases, and the infrastructure that runs them. Front-end owner of Digipay's payment product (since Jul 2026) after owning its Credit & BNPL front-end, serving 10M+ users, at Iran's largest digital payment platform and architected 14 shared npm packages across a 75-package monorepo. Founder and sole engineer of XPCard, an e-commerce platform for digital goods built from scratch in three months: a Spring Boot modular monolith on MySQL, MongoDB and Redis, contract-first OpenAPI APIs, Angular storefront and admin apps, and a Dockerized production stack. Designed a contract-first, AI-assisted engineering workflow (Claude Code agents for planning, implementation, QA and review) with human-owned architecture and approval gates.
+Software engineer focused on front-end with production backend experience — 7+ years of professional front-end work, including 5+ years of Angular and TypeScript at scale in fintech, plus Java 21 / Spring Boot services, relational and document databases, and the infrastructure that runs them. Front-end owner of Digipay's payment product (since Jul 2026) after owning its Credit & BNPL front-end, serving 10M+ users, at Iran's largest digital payment platform and architected 14 shared npm packages across a 75-package monorepo. Founder and sole engineer of XPCard, an e-commerce platform for digital goods built from scratch in three months: a Spring Boot modular monolith on MySQL, MongoDB and Redis, contract-first OpenAPI APIs, Angular storefront and admin apps, and a Dockerized production stack. Designed a contract-first, AI-assisted engineering workflow (Claude Code agents for planning, implementation, QA and review) with human-owned architecture and approval gates.
 
 ## Stats
 
@@ -33,7 +33,7 @@ Software engineer focused on front-end with production backend experience — 5+
 
 ## Skills
 
-Angular, TypeScript, RxJS, Signals, NX Monorepo, React, Vue, Nuxt, Java 21, Spring Boot, JPA / Hibernate, MySQL, MongoDB, Redis, REST / OpenAPI, Testcontainers, Docker, CI/CD, Playwright, Jest, Karma/Jasmine, SCSS/CSS, WordPress / PHP, Technical SEO, AI-assisted development (Claude Code), Git, Figma, Agile/Scrum
+Angular, TypeScript, RxJS, Signals, NX Monorepo, React, React Native / Expo, Next.js, Vue, Nuxt, Java 21, Spring Boot, JPA / Hibernate, MySQL, MongoDB, Redis, REST / OpenAPI, Testcontainers, Storybook, Docker, CI/CD, Playwright, Jest, Karma/Jasmine, SCSS/CSS, WordPress / PHP, Technical SEO, AI-assisted development (Claude Code), Git, Figma, Agile/Scrum
 
 ## Experience
 
@@ -135,6 +135,21 @@ tags: Android, B4A
 
 ## Projects
 
+### Origins | Quoting & payments app for UK tradespeople (MeetOrigins) | Front-End & Mobile Developer · remote contract, part-time | Sep 2026 – Present
+international: United Kingdom · Remote
+stack: React Native, Expo, TypeScript, TanStack Query, Stripe Connect, Firebase, Next.js, Playwright, Jest
+featured: true
+
+Built remotely in English with the team of a **UK fintech start-up** (MeetOrigins Ltd): the React Native / Expo app where a builder dictates a job, gets an itemised quote, edits it by voice or by hand and emails it to the customer — one codebase for Android, iOS and an installable web app — plus the Next.js marketing site and the customer's quote pages.
+
+#### bullets
+- Quote flow end to end: voice and typed input, manual and voice editing, discounts, send / resend with expiry rules, live statuses, PDF download of an accepted quote, and the customer's change requests and rejection reasons.
+- Device-bound sign-in: a key pair per device, signed login challenges, PIN with email-code reset, and a new-device flow; Stripe Connect onboarding (KYC) with the native iOS / Android SDKs and a web fallback.
+- Push notifications through Firebase Cloud Messaging on Android and web push in the PWA, with tokens kept per user and resynced on app foreground.
+- Testing: ~600 Jest tests behind a CI coverage gate, 86 Playwright E2E tests for sign-up, login and every quote flow with a screenshot report per scenario, and the same scenarios run on Android and iOS and compared with the Figma frames.
+- Delivery: GitHub Actions CI (typecheck, lint, tests) and tag-based releases with separate staging and production channels (own app ID, backend and Firebase project each); the web app and the website ship as Docker images.
+- Website (Next.js 15, next-intl, Tailwind): landing pages for tradespeople, a waitlist with rate limiting and a honeypot, and the guest pages where a customer verifies by email and accepts, rejects or asks for changes to a quote.
+
 ### Pita | Restaurant Kiosk + Kitchen Display System | Sole Front-End Developer · remote contract, part-time | Dec 2025 – Feb 2026
 international: Canada · Remote
 stack: React, NX Monorepo, WebSockets, Docker, TypeScript
@@ -174,7 +189,7 @@ Drag-and-drop, JotForm-style form builder — schema-driven UI with deep nested-
 TypeScript · 6y, Angular · 5y, React, NX Monorepo · 3y
 
 ### proficient
-RxJS, Vue, Nuxt, Playwright, Jest, Karma/Jasmine, SCSS / Tailwind, PWA / Service Workers
+RxJS, React Native / Expo, Next.js, Vue, Nuxt, Playwright, Jest, Karma/Jasmine, SCSS / Tailwind, PWA / Service Workers
 
 ### backend
 Java 21, Spring Boot, JPA / Hibernate, MySQL, MongoDB, Redis, REST / OpenAPI, Testcontainers, Docker, PHP
@@ -202,11 +217,3 @@ Git, GitLab CI, GitHub Actions, Docker, nginx, Sentry, Google Tag Manager, WordP
 - The Complete Guide to Becoming a Software Architect | Udemy | Apr 2025
 - Angular — The Complete Guide (2024 Edition) | Udemy
 - UTACM-Cafebazaar Android Course | Cafebazaar & University of Tehran | Winter 2019
-- Agile Software Development: Clean Coding Practices | LinkedIn
-- Agile Software Development: Refactoring | LinkedIn
-- JavaScript: Classes | LinkedIn
-- Test Automation Foundations | LinkedIn
-- Agile Testing | LinkedIn
-- Bootstrap 4 with Sass | LinkedIn
-- Interactive Animations with CSS and JavaScript | LinkedIn
-- JavaScript for Web Designers | LinkedIn

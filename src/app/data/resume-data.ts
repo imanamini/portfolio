@@ -33,12 +33,12 @@ export interface Course {
 export const RESUME = {
   name: "Iman Amini",
   title: "Senior Full-Stack Engineer (Front-End Focused)",
-  subtitle: "Angular · TypeScript · React · Java / Spring Boot · 6+ years in fintech and e-commerce",
+  subtitle: "Angular · TypeScript · React · Java / Spring Boot · 7+ years in front-end, 5 in fintech",
   email: "iman.fa88@gmail.com",
   phone: "+98-9034646366",
   linkedinUrl: "https://www.linkedin.com/in/imanamini78",
 
-  summary: "Software engineer focused on front-end with production backend experience — 5+ years of Angular and TypeScript at scale in fintech, plus Java 21 / Spring Boot services, relational and document databases, and the infrastructure that runs them. Front-end owner of Digipay's payment product (since Jul 2026) after owning its Credit & BNPL front-end, serving 10M+ users, at Iran's largest digital payment platform and architected 14 shared npm packages across a 75-package monorepo. Founder and sole engineer of XPCard, an e-commerce platform for digital goods built from scratch in three months: a Spring Boot modular monolith on MySQL, MongoDB and Redis, contract-first OpenAPI APIs, Angular storefront and admin apps, and a Dockerized production stack. Designed a contract-first, AI-assisted engineering workflow (Claude Code agents for planning, implementation, QA and review) with human-owned architecture and approval gates.",
+  summary: "Software engineer focused on front-end with production backend experience — 7+ years of professional front-end work, including 5+ years of Angular and TypeScript at scale in fintech, plus Java 21 / Spring Boot services, relational and document databases, and the infrastructure that runs them. Front-end owner of Digipay's payment product (since Jul 2026) after owning its Credit & BNPL front-end, serving 10M+ users, at Iran's largest digital payment platform and architected 14 shared npm packages across a 75-package monorepo. Founder and sole engineer of XPCard, an e-commerce platform for digital goods built from scratch in three months: a Spring Boot modular monolith on MySQL, MongoDB and Redis, contract-first OpenAPI APIs, Angular storefront and admin apps, and a Dockerized production stack. Designed a contract-first, AI-assisted engineering workflow (Claude Code agents for planning, implementation, QA and review) with human-owned architecture and approval gates.",
 
   skills: [
     "Angular",
@@ -47,6 +47,8 @@ export const RESUME = {
     "Signals",
     "NX Monorepo",
     "React",
+    "React Native / Expo",
+    "Next.js",
     "Vue",
     "Nuxt",
     "Java 21",
@@ -57,6 +59,7 @@ export const RESUME = {
     "Redis",
     "REST / OpenAPI",
     "Testcontainers",
+    "Storybook",
     "Docker",
     "CI/CD",
     "Playwright",
@@ -159,6 +162,20 @@ export const RESUME = {
 
   projects: [
     {
+      name: "Origins",
+      tech: "React Native · Expo · TypeScript · TanStack Query · Stripe Connect · Firebase · Next.js · Playwright · Jest",
+      period: "Sep 2026 – Present",
+      bullets: [
+    "Built remotely in English with the team of a UK fintech start-up (MeetOrigins Ltd): the React Native / Expo app where a builder dictates a job, gets an itemised quote, edits it by voice or by hand and emails it to the customer — one codebase for Android, iOS and an installable web app — plus the Next.js marketing site and the customer's quote pages.",
+    "Quote flow end to end: voice and typed input, manual and voice editing, discounts, send / resend with expiry rules, live statuses, PDF download of an accepted quote, and the customer's change requests and rejection reasons.",
+    "Device-bound sign-in: a key pair per device, signed login challenges, PIN with email-code reset, and a new-device flow; Stripe Connect onboarding (KYC) with the native iOS / Android SDKs and a web fallback.",
+    "Push notifications through Firebase Cloud Messaging on Android and web push in the PWA, with tokens kept per user and resynced on app foreground.",
+    "Testing: ~600 Jest tests behind a CI coverage gate, 86 Playwright E2E tests for sign-up, login and every quote flow with a screenshot report per scenario, and the same scenarios run on Android and iOS and compared with the Figma frames.",
+    "Delivery: GitHub Actions CI (typecheck, lint, tests) and tag-based releases with separate staging and production channels (own app ID, backend and Firebase project each); the web app and the website ship as Docker images.",
+    "Website (Next.js 15, next-intl, Tailwind): landing pages for tradespeople, a waitlist with rate limiting and a honeypot, and the guest pages where a customer verifies by email and accepts, rejects or asks for changes to a quote.",
+  ],
+    },
+    {
       name: "Pita",
       tech: "React · NX Monorepo · WebSockets · Docker · TypeScript",
       period: "Dec 2025 – Feb 2026",
@@ -216,14 +233,6 @@ export const RESUME = {
     { name: "Claude Code in Action", provider: "Anthropic", year: "Feb 2026" },
     { name: "The Complete Guide to Becoming a Software Architect", provider: "Udemy", year: "Apr 2025" },
     { name: "Angular — The Complete Guide (2024 Edition)", provider: "Udemy" },
-    { name: "UTACM-Cafebazaar Android Course", provider: "Cafebazaar & University of Tehran", year: "Winter 2019" },
-    { name: "Agile Software Development: Clean Coding Practices", provider: "LinkedIn" },
-    { name: "Agile Software Development: Refactoring", provider: "LinkedIn" },
-    { name: "JavaScript: Classes", provider: "LinkedIn" },
-    { name: "Test Automation Foundations", provider: "LinkedIn" },
-    { name: "Agile Testing", provider: "LinkedIn" },
-    { name: "Bootstrap 4 with Sass", provider: "LinkedIn" },
-    { name: "Interactive Animations with CSS and JavaScript", provider: "LinkedIn" },
-    { name: "JavaScript for Web Designers", provider: "LinkedIn" }
+    { name: "UTACM-Cafebazaar Android Course", provider: "Cafebazaar & University of Tehran", year: "Winter 2019" }
   ] as Course[],
 };

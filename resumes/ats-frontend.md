@@ -1,7 +1,7 @@
 ---
 name: Iman Amini
 role: Senior Full-Stack Engineer (Front-End Focused)
-subtitle: Angular · TypeScript · React · Java / Spring Boot · 6+ years in fintech and e-commerce
+subtitle: Angular · TypeScript · React · Java / Spring Boot · 7+ years in front-end, 5 in fintech
 location: Tehran, Iran
 availability: Open to full-time roles · Relocation or remote · Fluent English
 email: iman.fa88@gmail.com
@@ -17,7 +17,7 @@ projects_title: Selected Projects
 
 ## Pitch
 
-Senior full-stack engineer with a front-end core: 6+ years of building and owning production web applications in TypeScript, Angular and React, plus Java / Spring Boot services in production. At Digipay (Digikala Group's fintech arm) I have owned the Credit & BNPL front-end for four years, now own the front-end of its payment (checkout) product used by 10M+ people, and ship to its Java microservices. I build with a strong testing culture (7,400+ automated tests in suites I set up), lead framework migrations and monorepo architecture, and work daily with product, design and backend teams. Alongside my job I delivered remote front-end contracts for Canadian teams and founded XPCard, where I built the whole stack myself: Spring Boot backend, MySQL / MongoDB / Redis, Angular apps and Docker production. Looking for a full-time senior full-stack or front-end role in an international team.
+Senior front-end engineer with real backend depth: 7+ years building production web apps in TypeScript, Angular, React and Vue, the last 5 in fintech. At Digipay (Digikala Group's fintech arm, 10M+ users) I own the checkout front-end, after more than four years owning the whole Credit & BNPL front-end. I merged two live payment apps into one with no user-facing regressions, set up 7,400+ automated tests, mentored about five engineers over my career, and ship to the Java / Spring Boot services behind the UI. On my own I built and launched XPCard, a full marketplace (Spring Boot, MySQL, Angular, Docker), in three months, and I deliver remote front-end contracts for Canadian and UK teams in English. Looking for a full-time senior full-stack or front-end role in an international team.
 
 ## Experience
 
@@ -26,18 +26,18 @@ about: Payments and credit arm of Digikala Group, Iran's largest e-commerce comp
 tags: Angular 17–22, TypeScript, RxJS, Signals, Nx Monorepo, PWA, SCSS, Playwright, Karma / Jasmine, Node.js, Git / GitLab CI, Sentry, Java / Spring Boot, Claude Code
 
 #### featured
-- Front-end owner of the payment (checkout) product since Jul 2026; owned the entire Credit & BNPL front-end from Dec 2021 to Jul 2026. Set the technical direction, review every merge request and mentor the engineers on these lines.
+- Front-end owner of the checkout (payment) product since Jul 2026, after owning the entire Credit & BNPL front-end from Dec 2021 to Jul 2026. Set the technical direction, review every merge request and mentor the engineers on these lines.
 
 #### bullets
-- **client-monorepo (17 repos, 110+ Nx projects):** built and own the Credit & BNPL applet libraries (~1,000 TypeScript files, ~400 components) that the main consumer app and the installments app load through a credit shell: onboarding, pre-registration and campaign flows, smart scoring, wallet activation, wallet and transaction details, payment callbacks, installments overview and contract settlement — one abstracted codebase serving both the Credit and BNPL product lines.
-- **client-monorepo:** built the 7-step credit onboarding flow as a state machine with conditional step-skipping, dynamic plan filtering and URL-synced steps, so users can resume a half-finished application.
-- **client-monorepo (pillar app):** built Pillar, Digipay's mini-app inside the Digikala super-app (Iran's largest e-commerce app): Digikala SSO, wallet and cash-in, transactions, card, installments and credit services as lazy-loaded applets behind a thin shell, as an installable PWA with a metadata-driven preloading strategy for critical routes.
-- **limbo-monorepo (payment / checkout, ~1,150 files):** migrated the standalone web-wallet, credit and merchant-credit Angular apps into one Nx monorepo with shared libraries, then merged the Credit and Web-Pay apps (~840 TypeScript files) into one purchase app while real payments kept flowing: every published URL kept working as a route subtree, both versions ran side by side behind nginx, and the cut-over shipped with no user-facing regressions.
-- **limbo-monorepo:** built a Playwright E2E suite that pays through the real UAT backend (47 wallet, credit, bank-gateway and error-recovery scenarios); it found 11 app bugs, 7 of which left users stuck mid-payment, and surfaced a double-payment risk on the backend.
-- **digipay-libs-workspace (80-package Angular UI library):** architected and published 14 of its shared npm packages used across product teams, and built the whole test setup and playground demo app: 3,150+ Playwright E2E / visual tests, 4,200+ Karma / Jasmine unit tests and 770 visual baselines guarding backward compatibility.
-- Upgraded both front-end monorepos from Angular 17 / Nx 18 to Angular 22 / Nx 23 (TypeScript 6, ESLint 9): standalone components, built-in control flow, signal inputs / outputs and OnPush everywhere, with E2E runs after every step.
-- Introduced AI-assisted engineering to the team with ~20 Claude Code agents and commands I wrote: AI review of staging and production merge requests, Figma-MCP dev → QA → design-review agents, and test-writing commands that cut a full component test spec from 1 day to under 1 hour, with library regressions reaching QA near zero.
-- **Backend (Java / Spring Boot microservices):** instrumented the credit-onboarding service end to end with Micrometer metrics, built a configurable time-window switch between two external credit-scoring engines, and fixed production bugs (NPE in blocking-detail, journal double-linking, BNPL SMS double-activation), each covered by unit tests.
+- **One checkout instead of two:** merged the Credit and Web-Pay apps (~840 TypeScript files) into a single app while real payments kept flowing. Every published URL kept working, both versions ran side by side behind nginx, and the cut-over shipped with no user-facing regressions.
+- **Payment bugs found and fixed:** built a Playwright suite that pays through the real UAT backend (47 wallet, credit, bank-gateway and error-recovery scenarios). It found 11 bugs, 7 of which left users stuck mid-payment, and exposed a double-payment risk in the backend.
+- **One codebase for two credit products:** built the ~1,000 TypeScript files and ~400 components that serve both Credit and BNPL, from onboarding, scoring and wallet activation to installments and contract settlement.
+- **Applications users can resume:** built the 7-step credit onboarding as a state machine with conditional steps and URL-synced progress, so a half-finished application is not lost.
+- **A new channel inside Iran's largest e-commerce app:** built Digipay's mini-app in the Digikala super-app (single sign-on, wallet, transactions, card, installments) as an installable PWA of lazy-loaded modules.
+- **Near-zero library regressions reaching QA:** architected 14 packages of the 80-package shared Angular UI library and built its whole test setup: 3,150+ Playwright tests, 4,200+ unit tests and 770 visual baselines, plus a live demo of every component.
+- **Five Angular versions without a rewrite:** upgraded both front-end monorepos (one with 110+ Nx projects) from Angular 17 / Nx 18 to Angular 22 / Nx 23, with standalone components, signals and OnPush, running E2E tests after every step.
+- **Test specs in under 1 hour instead of 1 day:** wrote ~20 Claude Code agents and commands for the team, covering test writing, AI review of merge requests and Figma-to-code QA.
+- **Backend (Java / Spring Boot microservices):** added end-to-end metrics to the credit-onboarding service, built a configurable switch between two external credit-scoring engines, and fixed production bugs such as BNPL SMS double-activation, each covered by unit tests.
 
 ### Awan Holding (Adowing · Carnotic) | Tehran, Iran | Front-End Developer | Oct 2019 – Dec 2021
 about: Holding company behind Adowing (internal business panels) and Carnotic (online freight-forwarding platform).
@@ -59,6 +59,13 @@ stack: Angular 20, TypeScript, Nx, Jest, Playwright, OpenAPI 3.1, Java 21, Sprin
 - Backend: Java 21 / Spring Boot modular monolith (catalog, order, payment, wallet, auth, supplier), 27 contract-first OpenAPI 3.1 specs, multiple payment gateways, OTP + JWT auth, automated supplier fulfilment with signed webhooks, ~1,000 Mockito / Testcontainers tests.
 - Delivery: designed a Claude Code multi-agent pipeline (PM → architect → dev → QA → review) with guardrails on every change (lint, tests, build, screenshot checks); ~115 features shipped in three months with my review on every merge; Dockerised production on a VPS with GitHub Actions deploys.
 
+### Origins | Quoting & payments app for UK tradespeople (MeetOrigins) | Front-End & Mobile Developer · remote contract (UK), part-time | Sep 2026 – Present
+stack: React Native, Expo, TypeScript, Next.js, Stripe Connect, Firebase, Jest, Playwright, GitHub Actions
+
+#### bullets
+- Build the React Native / Expo app of a UK fintech start-up, remotely in English with their team: a builder dictates a job, gets an itemised quote and emails it to the customer. One codebase ships to Android, iOS and the web; also built the Next.js marketing site and the customer's quote pages.
+- Built device-bound sign-in (key pair per device, signed challenges, PIN), Stripe Connect onboarding and push notifications, covered by ~600 Jest tests and Playwright E2E on web, Android and iOS, with tag-based releases through GitHub Actions.
+
 ### Pita | Restaurant kiosk & kitchen display system | Sole Front-End Developer · remote contract (Canada), part-time | Dec 2025 – Feb 2026
 stack: React, TypeScript, Nx Monorepo, WebSockets (Laravel Echo / Pusher), Epson ePOS SDK, Docker, nginx
 
@@ -75,7 +82,7 @@ stack: Angular 17, TypeScript, Signals, PWA / Service Worker, SCSS
 ## Toolkit
 
 ### Front-End
-TypeScript (6 yrs), JavaScript (ES2015+), Angular 17–22 (5 yrs), React, Vue / Nuxt, RxJS, Signals, HTML5, CSS3 / SCSS / Tailwind, Responsive & RTL UI, PWA / Service Workers, SSR & SEO, Web performance
+JavaScript / TypeScript (7 yrs, ES2015+), Angular 17–22 (5 yrs), React, React Native / Expo, Next.js, Vue / Nuxt, RxJS, Signals, HTML5, CSS3 / SCSS / Tailwind, Responsive & RTL UI, PWA / Service Workers, SSR & SEO, Web performance
 
 ### Backend
 Java 21, Spring Boot 3, JPA / Hibernate, MySQL, MongoDB, Redis, Node.js tooling, PHP / Laravel (basic)
@@ -84,7 +91,7 @@ Java 21, Spring Boot 3, JPA / Hibernate, MySQL, MongoDB, Redis, Node.js tooling,
 Nx Monorepo, app / shell / applet layering, shared npm package design, state machines, REST / OpenAPI 3.1 contract-first APIs, Microservices
 
 ### Testing & Quality
-Playwright (E2E, visual regression), Jest, Karma / Jasmine, Testcontainers, Mockito, snapshot testing, code review, CI quality gates
+Playwright (E2E, visual regression), Jest, Karma / Jasmine, Storybook, Testcontainers, Mockito, snapshot testing, code review, CI quality gates
 
 ### Tooling & DevOps
 Git, GitLab CI, GitHub Actions, Docker, nginx, Sentry, Google Tag Manager, Figma, Agile / Scrum
@@ -107,10 +114,3 @@ Claude Code (agents, skills, slash commands), MCP (Figma), AI code review, AI te
 - The Complete Guide to Becoming a Software Architect | Udemy | 2025
 - Angular — The Complete Guide | Udemy | 2024
 - UTACM-Cafebazaar Android Course | University of Tehran | 2019
-- Agile Software Development: Clean Coding Practices & Refactoring | LinkedIn Learning
-- Test Automation Foundations | LinkedIn Learning
-- Agile Testing | LinkedIn Learning
-- JavaScript: Classes | LinkedIn Learning
-- Interactive Animations with CSS and JavaScript | LinkedIn Learning
-- Bootstrap 4 with Sass | LinkedIn Learning
-- JavaScript for Web Designers | LinkedIn Learning

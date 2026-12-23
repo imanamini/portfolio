@@ -28,7 +28,7 @@ Tehran, Iran
 ## About (≤ 2,600 chars)
 
 ```
-Senior full-stack engineer with a front-end core: 6+ years of building and owning production web applications in TypeScript, Angular and React, plus Java / Spring Boot services in production.
+Senior full-stack engineer with a front-end core: 7+ years of building and owning production web applications in TypeScript, Angular, React and Vue, plus Java / Spring Boot services in production.
 
 At Digipay (the payments and credit arm of Digikala Group, Iran's largest e-commerce company) I have owned the Credit & BNPL front-end for four years and now own the front-end of its payment (checkout) product — flows used by 10M+ people. I set the technical direction, review every merge request, mentor the engineers on my lines, and ship to the Java microservices behind the credit products.
 
@@ -150,7 +150,6 @@ Technologies: Angular 17, TypeScript, Signals, PWA / Service Worker, SCSS
 - The Complete Guide to Becoming a Software Architect — Udemy, 2025
 - Angular — The Complete Guide — Udemy, 2024
 - UTACM-Cafebazaar Android Course — University of Tehran, 2019
-- LinkedIn Learning: Agile Software Development: Clean Coding Practices & Refactoring · Test Automation Foundations · Agile Testing · JavaScript: Classes · Interactive Animations with CSS and JavaScript · Bootstrap 4 with Sass · JavaScript for Web Designers
 
 ## Languages
 - English — Full professional proficiency

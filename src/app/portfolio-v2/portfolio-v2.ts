@@ -173,7 +173,7 @@ export class PortfolioV2Component {
     { name: 'NX Monorepo', years: 3 },
     { name: 'React', years: 2 },
   ];
-  stackSecondary = ['RxJS', 'Signals', 'Vue', 'Nuxt', 'Playwright', 'Jest', 'Karma/Jasmine', 'SCSS / Tailwind', 'PWA / Service Workers', 'SSR & SEO'];
+  stackSecondary = ['RxJS', 'Signals', 'React Native / Expo', 'Next.js', 'Vue', 'Nuxt', 'Playwright', 'Jest', 'Karma/Jasmine', 'SCSS / Tailwind', 'PWA / Service Workers', 'SSR & SEO'];
   stackBackend = ['Java 21', 'Spring Boot 3', 'JPA / Hibernate', 'MySQL', 'MongoDB', 'Redis', 'REST / OpenAPI', 'Testcontainers', 'Docker', 'PHP'];
   stackAi = ['Claude Code', 'Multi-agent workflows', 'MCP (Figma)', 'AI code review', 'AI test generation', 'Project rules & slash commands'];
   stackFamiliar = ['Git', 'GitLab CI', 'GitHub Actions', 'nginx', 'Sentry', 'WordPress', 'Technical SEO', 'WebSockets', 'Figma', 'Agile/Scrum'];
@@ -184,6 +184,21 @@ export class PortfolioV2Component {
   ];
 
   projects: Project[] = [
+    {
+      name: 'Origins',
+      sub: 'Quoting & payments app for UK tradespeople (MeetOrigins)',
+      stack: ['React Native', 'Expo', 'TypeScript', 'Stripe Connect', 'Firebase', 'Next.js', 'Playwright', 'Jest'],
+      period: 'Sep 2026 \u2014 Present',
+      role: 'Front-End & Mobile Developer \u00B7 remote contract, part-time',
+      featured: true,
+      international: 'United Kingdom \u00B7 Remote',
+      body: 'Built remotely in English with the team of a UK fintech start-up: the React Native / Expo app where a builder dictates a job, gets an itemised quote, edits it by voice or by hand and emails it to the customer. One codebase ships to Android, iOS and an installable web app, next to the Next.js marketing site and the customer\u2019s quote pages.',
+      bullets: [
+        'Device-bound sign-in (a key pair per device, signed login challenges, PIN with email-code reset), Stripe Connect onboarding with the native iOS / Android SDKs, and push notifications through Firebase Cloud Messaging and web push.',
+        'About 600 Jest tests behind a CI coverage gate and 86 Playwright E2E tests for sign-up, login and every quote flow, with the same scenarios run on Android and iOS and compared with the Figma frames.',
+        'Tag-based releases through GitHub Actions with separate staging and production channels; the Next.js site has the landing pages, the waitlist and the pages where a customer accepts, rejects or asks for changes to a quote.',
+      ],
+    },
     {
       name: 'Pita',
       sub: 'Restaurant Kiosk + Kitchen Display System',
