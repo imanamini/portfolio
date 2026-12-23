@@ -1,4 +1,4 @@
-# LinkedIn profile — copy-paste source (synced with `resumes/ats-frontend.md`, 2026-10-13)
+# LinkedIn profile — copy-paste source (synced with `resumes/resume.md`, 2026-10-13)
 
 Applied to the live profile on 2026-10-13 via Claude in Chrome (headline, About, both Digipay positions, Awan Holding, XPCard / Pita / RexRx projects, skills).
 

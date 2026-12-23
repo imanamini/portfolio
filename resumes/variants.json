@@ -1,0 +1,26 @@
+{
+  "au": {
+    "label": "Australia, employer-sponsored (Skills in Demand, subclass 482)",
+    "location": "Tehran, Iran · Relocating to Australia",
+    "availability": "Open to full-time roles in Australia · Requires Skills in Demand (subclass 482) visa sponsorship · Fluent English",
+    "closing": "Looking for a full-time senior full-stack or front-end role in Australia, relocating on an employer-sponsored Skills in Demand (subclass 482) visa."
+  },
+  "nl": {
+    "label": "Netherlands, Highly Skilled Migrant (kennismigrant) sponsorship",
+    "location": "Tehran, Iran · Relocating to the Netherlands",
+    "availability": "Open to full-time roles in the Netherlands · Requires Highly Skilled Migrant (kennismigrant) visa sponsorship · Fluent English",
+    "closing": "Looking for a full-time senior full-stack or front-end role in an international team in the Netherlands, relocating under the Highly Skilled Migrant scheme."
+  },
+  "nz": {
+    "label": "New Zealand, Accredited Employer Work Visa (AEWV)",
+    "location": "Tehran, Iran · Relocating to New Zealand",
+    "availability": "Open to full-time roles in New Zealand · Requires an Accredited Employer Work Visa (AEWV) · Fluent English",
+    "closing": "Looking for a full-time senior full-stack or front-end role in New Zealand, relocating on an Accredited Employer Work Visa (AEWV); Software Engineer is a Green List Tier 1 role."
+  },
+  "nz-partner": {
+    "label": "New Zealand employers that do not sponsor (partner open work visa, not granted yet)",
+    "location": "Tehran, Iran · Relocating to New Zealand",
+    "availability": "Open to full-time roles in New Zealand · Eligible to apply for an open work visa from mid-2027 (partner of a Master's student) · Fluent English",
+    "closing": "Looking for a full-time senior full-stack or front-end role in New Zealand, relocating with my partner, who has an offer for a Master's degree there starting mid-2027; I plan to apply for the Partner of a Student open work visa, which needs no employer sponsorship."
+  }
+}

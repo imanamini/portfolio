@@ -3,7 +3,12 @@
  * ATS-first resume PDF: single column, real text, standard section names, literal bullet
  * characters, no icons / images / tables, so applicant-tracking parsers read it in order.
  *
- * Usage:  RESUME_MD=resumes/ats-frontend.md RESUME_PDF="resumes/out/Iman Amini Resume.pdf" node scripts/generate-pdf-ats.mjs
+ * Usage:  node scripts/generate-pdf-ats.mjs                      → resumes/out/Iman Amini Resume.pdf
+ *         RESUME_VARIANT=nz node scripts/generate-pdf-ats.mjs    → resumes/out/nz/Iman Amini Resume.pdf
+ *         RESUME_MD=<file> RESUME_PDF=<file> override the source and the output.
+ *
+ * resumes/resume.md is the one resume. A variant (resumes/variants.json) only replaces the
+ * header's location and availability lines and the closing "Looking for…" sentence of the summary.
  *
  * Data source: a resume markdown file in the RESUME.md format (parsed by scripts/parse-resume.mjs).
  * Requirements: Google Chrome / Chromium.
@@ -18,13 +23,33 @@ import { parseResume } from './parse-resume.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
-const TMP = '/tmp/_iman_resume_ats.html';
+const TMP = `/tmp/_iman_resume_ats_${process.pid}.html`; // per process, so builds can run in parallel
+const VARIANT = process.env.RESUME_VARIANT || '';
 const OUTPUT = process.env.RESUME_PDF
   ? resolve(process.env.RESUME_PDF)
-  : resolve(ROOT, 'resumes', 'out', 'Iman Amini Resume.pdf');
+  : resolve(ROOT, 'resumes', 'out', VARIANT, 'Iman Amini Resume.pdf');
 const FONTS_CSS = resolve(__dirname, 'fonts', 'fonts.css');
 
-const R = parseResume(process.env.RESUME_MD ? resolve(process.env.RESUME_MD) : resolve(ROOT, 'resumes', 'ats-frontend.md'));
+const R = parseResume(process.env.RESUME_MD ? resolve(process.env.RESUME_MD) : resolve(ROOT, 'resumes', 'resume.md'));
+
+if (VARIANT) {
+  const variants = JSON.parse(readFileSync(resolve(ROOT, 'resumes', 'variants.json'), 'utf-8'));
+  const v = variants[VARIANT];
+  if (!v) {
+    console.error(`✗  Unknown RESUME_VARIANT "${VARIANT}". Known: ${Object.keys(variants).join(', ')}`);
+    process.exit(1);
+  }
+  if (v.location) R.profile.location = v.location;
+  if (v.availability) R.profile.availability = v.availability;
+  if (v.closing) {
+    const CLOSING = /Looking for [^.]*\.\s*$/;
+    if (!CLOSING.test(R.pitch)) {
+      console.error('✗  The summary must end with a "Looking for …" sentence for a variant to replace.');
+      process.exit(1);
+    }
+    R.pitch = R.pitch.replace(CLOSING, v.closing);
+  }
+}
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
 
@@ -242,6 +267,8 @@ function findChrome() {
       if (existsSync(candidate)) return candidate;
     }
   } catch { /* no puppeteer cache */ }
+  const mac = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  if (existsSync(mac)) return mac;
   return '/usr/bin/google-chrome';
 }
 

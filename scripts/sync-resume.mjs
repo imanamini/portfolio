@@ -2,13 +2,13 @@
 /**
  * sync-resume.mjs
  * Single source of truth pipeline: RESUME.md → resume-data.ts + full PDF,
- * resumes/frontend-developer.md → the site's downloadable PDF
+ * resumes/resume.md → the site's downloadable PDF + one PDF per country variant
  *
  * Usage: node scripts/sync-resume.mjs
  *    or: npm run sync
  */
 
-import { writeFileSync } from 'fs';
+import { writeFileSync, readFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { execSync } from 'child_process';
@@ -135,16 +135,20 @@ console.log(`✓  Written: src/app/data/resume-data.ts`);
 
 // The site's downloadable CV is the ATS-first variant; RESUME.md stays the full
 // content bank and gets its own complete PDF next to the variants.
+const variants = Object.keys(JSON.parse(readFileSync(resolve(ROOT, 'resumes', 'variants.json'), 'utf-8')));
 const PDFS = [
-  { md: 'resumes/ats-frontend.md', pdf: 'public/Iman Amini Resume.pdf', script: 'generate-pdf-ats.mjs' },
+  { md: 'resumes/resume.md', pdf: 'public/Iman Amini Resume.pdf', script: 'generate-pdf-ats.mjs' },
+  ...variants.map(variant => ({
+    md: 'resumes/resume.md', pdf: `resumes/out/${variant}/Iman Amini Resume.pdf`, script: 'generate-pdf-ats.mjs', variant,
+  })),
   { md: 'RESUME.md', pdf: 'resumes/out/Iman Amini Resume (Full).pdf', script: 'generate-pdf.mjs' },
 ];
-for (const { md, pdf, script } of PDFS) {
-  console.log(`▸ Regenerating PDF from ${md}…`);
+for (const { md, pdf, script, variant = '' } of PDFS) {
+  console.log(`▸ Regenerating ${pdf} from ${md}…`);
   execSync(`node ${resolve(__dirname, script)}`, {
     stdio: 'inherit',
     cwd: ROOT,
-    env: { ...process.env, RESUME_MD: resolve(ROOT, md), RESUME_PDF: resolve(ROOT, pdf) },
+    env: { ...process.env, RESUME_MD: resolve(ROOT, md), RESUME_PDF: resolve(ROOT, pdf), RESUME_VARIANT: variant },
   });
 }
 

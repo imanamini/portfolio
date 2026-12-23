@@ -22,7 +22,7 @@ import { parseResume } from './parse-resume.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
-const TMP = '/tmp/_iman_resume.html';
+const TMP = `/tmp/_iman_resume_${process.pid}.html`;
 const OUTPUT = process.env.RESUME_PDF
   ? resolve(process.env.RESUME_PDF)
   : resolve(ROOT, 'public', 'Iman Amini Resume.pdf');
@@ -499,6 +499,8 @@ function findChrome() {
     }
   } catch { /* no puppeteer cache */ }
 
+  const mac = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  if (existsSync(mac)) return mac;
   return '/usr/bin/google-chrome';
 }
 

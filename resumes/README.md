@@ -1,47 +1,59 @@
-# Resume variants
+# The resume
+
+There is **one resume**: `resumes/resume.md` (ATS-first, 2 pages, single column, rendered by
+`scripts/generate-pdf-ats.mjs`). It is the site's downloadable CV (`public/Iman Amini Resume.pdf`) and the starting
+point of every application. Decision of 2026-12-23: no parallel "designed" or role-focused versions any more — the
+old 3-page `frontend-developer.md` and the per-country copies were removed because they drifted from the facts.
 
 `RESUME.md` (repo root) is the **content bank**: every fact, bullet, project and course, in full detail.
-**Never delete data from it** (exception, 2026-12-07: the LinkedIn Learning courses were removed from every file by decision, as too junior for a senior profile) — variants pick from it and shorten, the bank keeps everything. It feeds the website's
-resume data (`src/app/data/resume-data.ts`) and its complete PDF `resumes/out/Iman Amini Resume (Full).pdf`.
+**Never delete data from it** (exception, 2026-12-07: the LinkedIn Learning courses were removed from every file by decision, as too junior for a senior profile). The resume picks from it and shortens; the bank keeps everything. It feeds the website's
+resume data (`src/app/data/resume-data.ts`) and its complete PDF `resumes/out/Iman Amini Resume (Full).pdf`
+(`scripts/generate-pdf.mjs`).
 
-This folder holds shorter, role-focused variants. The site's downloadable CV
-(`public/Iman Amini Resume.pdf`) is built from `ats-frontend.md` with `scripts/generate-pdf-ats.mjs`. `npm run sync`
-(or `npm run pdf`) rebuilds all of it. `linkedin.md` is the LinkedIn profile text, kept in sync with the same facts.
+`linkedin.md` is the LinkedIn profile text, kept in sync with the same facts. The home page
+(`src/app/portfolio-v2/portfolio-v2.ts`) keeps its own hand-written copy of the data — update it too when the bank changes.
 
-The home page (`src/app/portfolio-v2/portfolio-v2.ts`) keeps its own hand-written copy of the data — update it too
-when the bank changes.
+## Country variants
 
-| File | Use for |
-|---|---|
-| `frontend-developer.md` | Front-end / JavaScript / React roles at product companies (3 pages). First built for the 2026-10 application in `applications/` |
-| `ats-frontend.md` | ATS-first 2-page version for front-end / software-engineer roles (2026-10-13). Rendered by `scripts/generate-pdf-ats.mjs`: single column, standard headings, literal bullets, "Technologies:" line per entry, Adowing + Carnotic merged as Awan Holding, XPCard / Origins / Pita / RexRx listed as part-time projects (Origins added back 2026-12-23) |
-| `ats-frontend-au.md` | Copy of `ats-frontend.md` for Australian employers (2026-12-11): header and summary say relocating to Australia and needing Skills in Demand (subclass 482) sponsorship. Keep it in step with `ats-frontend.md`. Build: `RESUME_MD=resumes/ats-frontend-au.md RESUME_PDF="resumes/out/au/Iman Amini Resume.pdf" node scripts/generate-pdf-ats.mjs` |
-| `ats-frontend-nz.md` | Copy of `ats-frontend.md` for New Zealand employers (2026-12-22): header and summary say relocating to New Zealand on an Accredited Employer Work Visa (AEWV), Green List Tier 1 role. Keep it in step with `ats-frontend.md`. Build: `RESUME_MD=resumes/ats-frontend-nz.md RESUME_PDF="resumes/out/nz/Iman Amini Resume.pdf" node scripts/generate-pdf-ats.mjs` |
-| `ats-frontend-nz-partner.md` | Same as `ats-frontend-nz.md`, for New Zealand employers that do not sponsor (2026-12-22): says eligible to apply for an open work visa from mid-2027. Never write that the visa is already held until it is granted. Build to `resumes/out/nz-partner/` |
-| `ats-frontend-nl.md` | Copy of `ats-frontend.md` for Dutch employers (2026-12-07): header and summary say relocating to the Netherlands and needing Highly Skilled Migrant (kennismigrant) sponsorship. Keep it in step with `ats-frontend.md`. Build: `RESUME_MD=resumes/ats-frontend-nl.md RESUME_PDF="resumes/out/nl/Iman Amini Resume.pdf" node scripts/generate-pdf-ats.mjs` |
+A different version exists only where the country or the company needs one.
 
-2026-12-22: the Digipay section and summary of all `ats-frontend*.md` files were rewritten outcome-first (bold result, then how),
-without internal repository names, after a recruiter said scope and impact were not clear enough. Build the PDFs **one at a time**:
-parallel runs share a temp file and overwrite each other.
+- **Country:** `resumes/variants.json` holds, per country, only what differs: the header's `location` and `availability`
+  lines and the `closing` sentence of the summary (it replaces the final "Looking for …" sentence of `resume.md`, which
+  must stay the last sentence). Everything else always comes from `resume.md`, so the variants cannot drift.
+  Current keys: `au` (Skills in Demand 482 sponsorship), `nl` (Highly Skilled Migrant), `nz` (AEWV, Green List Tier 1),
+  `nz-partner` (NZ employers that do not sponsor: eligible to apply for an open work visa from mid-2027 — never write
+  that the visa is already held until it is granted).
+- **Company:** only when an ad really needs different content, freeze a copy in `applications/<…>/resume.md` (below)
+  and edit that copy.
 
-Build the ATS variant:
+## Build
 
 ```bash
-RESUME_MD=resumes/ats-frontend.md RESUME_PDF="resumes/out/Iman Amini Resume.pdf" node scripts/generate-pdf-ats.mjs
+npm run sync
 ```
 
-Build a variant:
+rebuilds everything: `resume-data.ts`, the site PDF, one PDF per country in `resumes/out/<key>/` and the full PDF.
+One PDF only:
 
 ```bash
-RESUME_MD=resumes/frontend-developer.md RESUME_PDF="resumes/out/Iman Amini Resume.pdf" node scripts/generate-pdf.mjs
+RESUME_VARIANT=nz node scripts/generate-pdf-ats.mjs
 ```
+
+Without `RESUME_VARIANT` it writes the base resume to `resumes/out/`. `RESUME_MD` / `RESUME_PDF` override the source
+and the output (for a frozen application copy). The scripts find Chrome on macOS and Linux; `CHROME_PATH` overrides.
+
+The resume must stay **2 pages**: after adding content, check the page count and shorten elsewhere if it spills.
+
+2026-12-22: the Digipay section and summary were rewritten outcome-first (bold result, then how), without internal
+repository names, after a recruiter said scope and impact were not clear enough.
 
 ## Folder layout
 
 ```
 resumes/
   README.md                 rules + verified facts (tracked)
-  frontend-developer.md     living source of the front-end variant (tracked)
+  resume.md                 the one resume (tracked)
+  variants.json             per-country header / closing-sentence overrides (tracked)
   out/                      scratch PDFs (git-ignored)
   applications/             one folder per application (git-ignored)
     <yyyy-mm>-<company>-<position>/
@@ -56,28 +68,21 @@ resumes/
 files. Back it up elsewhere if it matters. For a new application, copy the folder pattern, freeze `resume.md`
 from the variant you used, and fill in the README.
 
-## Rules for every variant
+## Rules for the resume and every application copy
 
 Content
-- Never name the target company and keep the neutral title "Senior Front-End Developer".
+- Never name the target company. Title: "Senior Full-Stack Engineer (Front-End Focused)" (decided 2026-10-13).
   The PDF file name stays `Iman Amini Resume.pdf`.
-- 2–3 pages (the experience is long). Never cut courses or details just to hit a page count, and don't cram
-  several topics into one bullet: one topic per bullet, 1–2 lines, outcome first, with a number.
-- Every role ends with one **Most important challenge** (`#### challenge`: first line = title, second = constraint → action → result).
+- 2 pages. One topic per bullet, 1–2 lines, outcome first, with a number; details that do not fit stay in the bank.
 - A one-line `about:` under every company — recruiters abroad don't know Digipay or XPCard.
-- International work is always visible: `international:` pill, plus a mention in the headline and the summary.
-- Every block has a section title (Summary, Experience, Projects, Skills, Education, Languages, Courses).
+- International work is always visible: the country in the role line of each remote contract, plus a mention in the summary.
+- Each job and project lists its technologies.
 - Only claim skills with real evidence; list gaps against the job ad in the application note instead.
 
-Design (scripts/generate-pdf.mjs)
-- Job title is bigger and bolder than the company name.
-- Section boundaries must be obvious: tinted heading band with a coloured underline, 18px between sections,
-  dashed divider between entries.
-- `projects_title:` in the frontmatter renames the Projects section (the front-end variant uses "International Projects").
-- Colours rotate between neighbouring blocks (teal / indigo / amber / rose / sky) so the page doesn't read as one flat
-  "lecture notes" tone; body text stays dark on white.
-- Single column, real text (ATS-safe): no icons, skill bars or images.
-- `**bold**` in the markdown renders bold in the PDF and is stripped for the website.
+Design
+- ATS first: single column, real text, standard section names, literal bullets, a "Technologies:" line per entry;
+  no icons, skill bars, images or tables. `**bold**` in the markdown renders bold in the PDF and is stripped for the website.
+- `scripts/generate-pdf.mjs` (coloured, sectioned layout) is used only for the full PDF of the content bank.
 
 ## Reusable facts (verified 2026-10)
 - AI (all agents / skills / commands written by Iman — ~20 total): digipay-libs-workspace 7 Claude commands (write/fix package
